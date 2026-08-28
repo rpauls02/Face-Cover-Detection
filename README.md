@@ -11,8 +11,8 @@ Designed and evaluated three separate computer vision approaches to classify fac
 | Pipeline | Accuracy |
 |---|---|
 | **Custom CNN (best)** | **91%** |
-| Alternative CV pipeline 1 | — |
-| Alternative CV pipeline 2 | — |
+| HOG-SVM | 90% |
+| SIFT-MLP | 85% |
 
 *(Fill in the two comparison pipeline names/accuracies from your report before publishing — e.g. classical feature-based classifier and a pretrained-backbone model.)*
 
