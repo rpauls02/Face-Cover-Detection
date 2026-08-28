@@ -14,8 +14,6 @@ Designed and evaluated three separate computer vision approaches to classify fac
 | HOG-SVM | 90% |
 | SIFT-MLP | 85% |
 
-*(Fill in the two comparison pipeline names/accuracies from your report before publishing — e.g. classical feature-based classifier and a pretrained-backbone model.)*
-
 ## Approach
 
 - **Dataset**: 2,800+ labelled images across mask-status classes, including a personal test set for real-world evaluation ("in the wild" testing).
