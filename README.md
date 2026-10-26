@@ -8,11 +8,22 @@ Designed and evaluated three separate computer vision approaches to classify fac
 
 ## Results
 
-| Pipeline | Accuracy |
-|---|---|
-| **Custom CNN (best)** | **91%** |
-| HOG-SVM | 90% |
-| SIFT-MLP | 85% |
+Held-out test set: 458 images, heavily imbalanced (388 mask / 51 no mask / 19 improper).
+
+| Pipeline | Test accuracy | Macro F1 |
+|---|---|---|
+| Majority-class baseline | 85% | — |
+| **Custom CNN (best)** | **91%** | 0.67* |
+| HOG-SVM | 90% | 0.67 |
+| SIFT-MLP | 85% | 0.43 |
+
+\* from the re-run of the committed weights.
+
+Accuracy and SIFT-MLP figures are as recorded in the training notebooks. Re-running the committed CNN weights through `test_functions.ipynb` gives 93% accuracy and 0.67 macro F1; the HOG-SVM re-run matches (90%, 0.67).
+
+**"In the wild" test** (24 personal images, balanced across the three classes): custom CNN 46%, HOG-SVM 25%.
+
+The gap is the main lesson of the project: with 85% of training images in one class, all three models learned the majority class well and the minority classes poorly ("improper" recall was 26% at best). Class weighting or targeted augmentation would be the next step.
 
 ## Approach
 
@@ -26,7 +37,15 @@ Designed and evaluated three separate computer vision approaches to classify fac
 
 ```
 Face-Cover-Detection/
-├── face_mask_detection.ipynb   # full pipeline: setup, model loading, testing, wild-set evaluation
+└── CW_Folder_UG/
+    ├── Code/
+    │   ├── hog-svm.ipynb       # HOG feature extraction + SVM (grid search)
+    │   ├── sift-mlp.ipynb      # SIFT bag-of-visual-words + MLP (grid search)
+    │   └── cnn.ipynb           # custom CNN (PyTorch)
+    ├── Models/                 # trained hog_svm.joblib, sift_mlp.joblib, cnn.pth
+    ├── CW_Dataset/             # train/test images and labels
+    ├── Personal_Dataset/       # "in the wild" test images and labels
+    └── test_functions.ipynb    # loads the trained models and runs MaskDetection on test sets
 ```
 
 ## Running it
